@@ -576,6 +576,7 @@ button, input, select, textarea {
   align-items: center;
   padding: 8.5rem 0 5rem;
   overflow: hidden;
+  overflow: clip;
 }
 
 .hero-glow-1 {
@@ -2055,11 +2056,8 @@ button, input, select, textarea {
     overflow-x: hidden;
   }
 
-  /* Keep reveal animations vertical on small screens to avoid layout widening */
-  .reveal-left,
-  .reveal-right {
-    transform: translateY(28px);
-  }
+  /* Keep reveal animations vertical on small screens to avoid layout widening
+     (overrides live after the base reveal rules at the end of this file) */
 
   /* Navigation Header Mobile */
   .site-header {
@@ -2332,8 +2330,14 @@ button, input, select, textarea {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .portfolio-card {
-    grid-column: span 12;
+  .portfolio-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .portfolio-card,
+  .portfolio-card.featured {
+    grid-column: auto;
   }
 
   .contact-card-wrapper {
@@ -2470,9 +2474,24 @@ button, input, select, textarea {
     padding: 0.5rem 0.75rem;
   }
 
+  /* Terminal header: keep the build name on one line (no wrap/cut) */
+  .terminal-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0 0.75rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .terminal-header .badge-pill-cyan {
+    display: none;
+  }
+
   .floating-chip-1 {
-    top: -10px;
-    right: 5px;
+    top: 76px;
+    right: 8px;
   }
 
   .floating-chip-2 {
@@ -2866,6 +2885,15 @@ button, input, select, textarea {
 .stagger-4 { transition-delay: 0.24s; }
 .stagger-5 { transition-delay: 0.30s; }
 .stagger-6 { transition-delay: 0.36s; }
+
+/* On small screens reveal vertically so hidden cards never widen the layout
+   (must come after the base .reveal-* rules above to take effect) */
+@media (max-width: 991px) {
+  .reveal-left,
+  .reveal-right {
+    transform: translateY(28px);
+  }
+}
 
 /* 4. Enhanced Interactive Micro-Interactions */
 .tech-logo-item {
