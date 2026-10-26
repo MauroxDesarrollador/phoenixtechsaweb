@@ -2113,13 +2113,16 @@ button, input, select, textarea {
     border-left: 1px solid rgba(255, 255, 255, 0.1);
     transform: translateX(100%);
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: -15px 0 45px rgba(0, 0, 0, 0.85);
+    /* Sin sombra mientras está cerrado: proyectaba una franja oscura
+       sobre el borde derecho del contenido, del navbar y del botón flotante */
+    box-shadow: none;
     z-index: 1001;
     overflow-y: auto;
   }
 
   .nav-menu.open {
     transform: translateX(0);
+    box-shadow: -15px 0 45px rgba(0, 0, 0, 0.85);
   }
 
   .drawer-header {
