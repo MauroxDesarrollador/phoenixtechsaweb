@@ -2700,10 +2700,12 @@ button, input, select, textarea {
   }
 
   /* Floating WhatsApp Button Mobile: Hide pill to prevent blocking screen.
-     Safe-area keeps it clear of the iPhone home indicator */
+     Safe-area keeps it clear of the iPhone home indicator.
+     El inset derecho iguala el padding de .container para quedar alineado
+     con el borde del contenido (antes sobresalía 4px) */
   .whatsapp-float-container {
     bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
-    right: 1.25rem;
+    right: 1.5rem;
   }
 
   .whatsapp-badge-pill {
