@@ -2439,6 +2439,17 @@ button, input, select, textarea {
 /* Small Tablets & Mobile Phones */
 @media (max-width: 768px) {
 
+  /* Gutter único en unidades de viewport (vw): contenido, navbar y botón
+     flotante comparten el mismo margen lateral en cualquier ancho */
+  :root {
+    --page-gutter: 4vw;
+  }
+
+  .container {
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+
   /* Compact mobile header: keep brand and icon-only WhatsApp */
   .brand-name span.sa {
     display: none;
@@ -2702,11 +2713,11 @@ button, input, select, textarea {
 
   /* Floating WhatsApp Button Mobile: Hide pill to prevent blocking screen.
      Safe-area keeps it clear of the iPhone home indicator.
-     El inset derecho iguala el padding de .container para quedar alineado
-     con el borde del contenido (antes sobresalía 4px) */
+     El inset derecho usa el mismo gutter en vw que .container para quedar
+     alineado con el borde del contenido */
   .whatsapp-float-container {
     bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
-    right: 1.5rem;
+    right: var(--page-gutter);
   }
 
   .whatsapp-badge-pill {
@@ -2726,8 +2737,8 @@ button, input, select, textarea {
 /* Small Phones (< 480px) */
 @media (max-width: 480px) {
   .container {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
   }
 
   .nav-container {
@@ -2826,7 +2837,7 @@ button, input, select, textarea {
 
   .whatsapp-float-container {
     bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
-    right: 1rem;
+    right: var(--page-gutter);
   }
 
   .whatsapp-float-btn {
