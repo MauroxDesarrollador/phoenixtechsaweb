@@ -581,6 +581,7 @@ button, input, select, textarea {
 .hero-section {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh; /* Alto estable en móvil: no depende de la barra del navegador */
   display: flex;
   align-items: center;
   padding: 8.5rem 0 5rem;
